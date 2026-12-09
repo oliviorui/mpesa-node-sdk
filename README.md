@@ -1,6 +1,8 @@
 
 # M-Pesa Node SDK
 
+[![CI](https://github.com/oliviorui/mpesa-node-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/oliviorui/mpesa-node-sdk/actions/workflows/ci.yml)
+
 A TypeScript SDK for integrating M-Pesa payments in Mozambique.
 
 > [!WARNING]

@@ -25,10 +25,20 @@ A TypeScript SDK for integrating M-Pesa payments in Mozambique.
 
 ## Requirements
 
-- Node.js 24+
+- Node.js 22+
 - npm
 
 ## Installation
+
+The SDK is not yet published to npm.
+
+Once published, it will be available with:
+
+```bash
+npm install @oliviorui/mpesa-node-sdk
+```
+
+### Development installation
 
 Clone the repository:
 
@@ -36,12 +46,13 @@ Clone the repository:
 git clone https://github.com/oliviorui/mpesa-node-sdk.git
 cd mpesa-node-sdk
 npm ci
+npm run verify
 ```
 
 ## Usage
 
 ```ts
-import { Mpesa } from "mpesa-node-sdk";
+import { Mpesa } from "@oliviorui/mpesa-node-sdk";
 
 const mpesa = new Mpesa({
   apiKey: process.env.MPESA_API_KEY!,
@@ -148,7 +159,7 @@ No real M-Pesa transactions are performed.
 ### Create a mock payment
 
 ```ts
-import { Mpesa } from "mpesa-node-sdk";
+import { Mpesa } from "@oliviorui/mpesa-node-sdk";
 
 const mpesa = new Mpesa({
   apiKey: "sandbox-test-key",
@@ -206,12 +217,12 @@ This command builds the SDK and executes a complete mock payment example.
 
 ## Current Limitations
 
-- Real M-Pesa authentication is not implemented
+- Official M-Pesa gateway authentication has not been validated
 - Real payment requests are not supported
 - Production payments are disabled
 - Mock transactions are stored in memory
 - Transaction reversal and refund operations are not implemented
-- The SDK has not been published to npm
+- The SDK has not yet been published to npm
 ```
 
 ## Mock Transaction Lifecycle
@@ -285,7 +296,7 @@ M-Pesa transaction confirmations.
 The SDK provides a custom `MpesaError` class with error codes.
 
 ```ts
-import { MpesaError } from "mpesa-node-sdk";
+import { MpesaError } from "@oliviorui/mpesa-node-sdk";
 
 try {
   // SDK operation
@@ -315,7 +326,7 @@ The SDK provides utilities for preparing M-Pesa Mozambique authentication.
 ### Credential Validation
 
 ```ts
-import { validateCredentials } from "mpesa-node-sdk";
+import { validateCredentials } from "@oliviorui/mpesa-node-sdk";
 
 const credentials = validateCredentials({
   apiKey: process.env.MPESA_API_KEY!,
@@ -330,7 +341,7 @@ const credentials = validateCredentials({
 The SDK includes RSA PKCS#1 v1.5 encryption and Base64 encoding.
 
 ```ts
-import { encryptApiKey } from "mpesa-node-sdk";
+import { encryptApiKey } from "@oliviorui/mpesa-node-sdk";
 
 const token = encryptApiKey(
   process.env.MPESA_API_KEY!,
@@ -343,7 +354,7 @@ This implements a cryptographic operation used by some M-Pesa Mozambique integra
 ### Authentication Headers
 
 ```ts
-import { createAuthHeaders } from "mpesa-node-sdk";
+import { createAuthHeaders } from "@oliviorui/mpesa-node-sdk";
 
 const headers = createAuthHeaders({
   apiKey: process.env.MPESA_API_KEY!,
@@ -367,7 +378,7 @@ The HTTP client includes:
 Authenticated requests require an explicitly approved destination.
 
 ```ts
-import { HttpClient } from "mpesa-node-sdk";
+import { HttpClient } from "@oliviorui/mpesa-node-sdk";
 
 const client = new HttpClient({
   baseUrl: "https://example.com/mock/",

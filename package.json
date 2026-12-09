@@ -1,5 +1,5 @@
 {
-  "name": "mpesa-node-sdk",
+  "name": "@oliviorui/mpesa-node-sdk",
   "version": "0.1.0",
   "description": "A TypeScript SDK for M-Pesa payments in Mozambique",
   "type": "module",
@@ -31,6 +31,20 @@
     "typescript"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oliviorui/mpesa-node-sdk.git"
+  },
+  "homepage": "https://github.com/oliviorui/mpesa-node-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/oliviorui/mpesa-node-sdk/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "devDependencies": {
     "@types/node": "^24.0.0",
     "@vitest/coverage-v8": "^4.1.12",

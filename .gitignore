@@ -24,3 +24,10 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Code coverage
+coverage/
+
+# Local npm packages and archives
+*.tgz
+*.zip

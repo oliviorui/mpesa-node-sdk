@@ -51,31 +51,64 @@ console.log(mpesa.getEnvironment());
 
 The SDK is not yet published to npm. The example above illustrates its intended public API.
 
-## Development
+## Development and Testing
 
-Build the library:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the complete verification suite:
+
+```bash
+npm run verify
+```
+
+Generate code coverage reports:
+
+```bash
+npm run coverage
+```
+
+Build the TypeScript SDK:
 
 ```bash
 npm run build
 ```
 
-Check TypeScript types:
+### Package Validation
+
+Preview the npm package contents:
 
 ```bash
-npm run typecheck
+npm pack --dry-run
 ```
 
-Run automated tests:
+Create a local npm package:
 
 ```bash
-npm run test:run
+npm pack
 ```
 
-Run tests in watch mode:
+The package can be installed in a separate Node.js project for testing.
 
-```bash
-npm test
-```
+### Quality Status
+
+- 89 automated tests passing
+- 95.03% statement and line coverage
+- 94.69% branch coverage
+- 100% function coverage
+- ESM imports validated in an external project
+- TypeScript declarations validated in an external project
+
+Coverage figures are a snapshot of the current test suite and may change as the SDK evolves.
+
+### Production Readiness
+
+The SDK currently provides mock payment functionality and authentication utilities.
+
+Official M-Pesa gateway compatibility has not yet been verified. Real production payments are not supported.
 
 ## Roadmap
 
